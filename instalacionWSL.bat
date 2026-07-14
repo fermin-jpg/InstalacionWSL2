@@ -54,12 +54,12 @@ function Write-Log {
 
 # Inicializar Log
 Add-Content -Path $logFile -Value "======================================================="
-Write-Log "Inicio del script de Instalacion WSL 2 v1.0.0 (GUI)"
+Write-Log "Inicio del script de Instalacion WSL 2 v1.1.0 (GUI)"
 Write-Log "Usuario Administrador: $env:USERNAME"
 
 # --- DISEÑO DE LA INTERFAZ GRAFICA ---
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Asistente de Instalación de WSL 2 v1.0.0 by Fermin32"
+$form.Text = "Asistente de Instalación de WSL 2 v1.1.0 by Fermin32"
 $form.Size = New-Object System.Drawing.Size(650, 480)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedDialog"
@@ -138,6 +138,10 @@ $btnExit.Add_Click({
 })
 
 $btnInstall.Add_Click({
+    if ($btnInstall.Text -eq "Salir") {
+        $form.Close()
+        return
+    }
     [System.Windows.Forms.MessageBox]::Show("Por favor, no toque ninguna tecla durante la instalación, tardaremos poco.", "Atención", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
     $btnInstall.Enabled = $false
     $progressBar.MarqueeAnimationSpeed = 30
@@ -286,7 +290,8 @@ timeout /t 3 >nul
     Write-Log "Politica restaurada exitosamente."
 
     $progressBar.MarqueeAnimationSpeed = 0
-    $btnInstall.Text = "Finalizado"
+    $btnInstall.Text = "Salir"
+    $btnInstall.Enabled = $true
 })
 
 $txtConsole.AppendText(">> Listo para instalar. Presione 'Iniciar Instalación'.`r`n")
